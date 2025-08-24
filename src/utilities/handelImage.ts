@@ -61,7 +61,7 @@ export const DeleteImage = async (publicId: string) => {
 export const UploadImage = async (images: File[], id: string) => {
   return await Promise.all(
     images.map(async (image) => {
-      const publicId = `/${id}/image-${uuidv4()}`
+      const publicId = `${id}/image-${uuidv4()}`
       const { data } = await axios.post(
         '/api/product/generate-signature?type=upload',
         {
