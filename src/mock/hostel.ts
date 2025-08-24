@@ -1,0 +1,23 @@
+export const hostels = [
+  { id: 1, name: 'C V Raman', value: 'C_V_Raman' },
+  { id: 2, name: 'Morvi', value: 'Morvi' },
+  { id: 3, name: 'Vishwakarma', value: 'Vishwakarma' },
+  { id: 4, name: 'Visvesvaraya', value: 'Visvesvaraya' },
+  { id: 5, name: 'Dhanrajgiri', value: 'Dhanrajgiri' },
+  { id: 6, name: 'Rajputana', value: 'Rajputana' },
+  { id: 7, name: 'Vivekanand', value: 'Vivekanand' },
+  { id: 8, name: 'S N Bose', value: 'S_N_Bose' },
+  { id: 9, name: 'Satish Dhawan (DG-2)', value: 'Satish_Dhawan' },
+  { id: 10, name: 'Prafulla C. Ray', value: 'Prafulla_C_Ray' },
+  { id: 11, name: 'Limbdi', value: 'Limbdi' },
+  { id: 12, name: 'Aryabhatta', value: 'Aryabhatta' },
+  { id: 13, name: 'Ramanujan', value: 'Ramanujan' },
+  {
+    id: 14,
+    name: 'Gandhi Smriti Chhatravas',
+    value: 'Gandhi_Smriti_Chhatravas',
+  },
+  { id: 15, name: 'Nivedita Girls', value: 'Nivedita_Girls' },
+  { id: 16, name: 'Saluja', value: 'Saluja' },
+  { id: 17, name: 'S C Dey', value: 'S_C_Dey' },
+]

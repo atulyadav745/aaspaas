@@ -1,0 +1,166 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch"]
+}
+
+datasource db {
+  provider     = "postgresql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  emailVerified DateTime?
+  image         String
+  phone         String?
+  hostel        Hostel?
+  roomNumber    Int?
+  gender        Gender?
+  branch        Branch?
+  year          Year?
+  lastUpdated   DateTime? @db.Timestamptz(6)
+  products      Product[]
+  bids          Bid[]
+  account       Account[]
+  sessions      Session[]
+}
+
+model Image {
+  id        String  @id @default(cuid())
+  public_id String  @unique
+  url       String
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@index([productId])
+}
+
+model Product {
+  id             String    @id @default(cuid())
+  title          String
+  description    String
+  price          Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  ownerId        String
+  starRating     Int
+  slug           String
+  category       String
+  subCategory    String
+  subSubCategory String
+  isPublic       Boolean   @default(true)
+  isSold         Boolean   @default(false)
+  soldDate       DateTime?
+  isVerified     Boolean   @default(false)
+  lastUpdated    DateTime? @db.Timestamptz(6)
+  owner          User      @relation(fields: [ownerId], references: [id])
+  images         Image[]
+  bids           Bid[]
+
+  @@index([ownerId])
+}
+
+model Bid {
+  id        String   @id @default(cuid())
+  amount    String
+  bidderId  String
+  productId String
+  createdAt DateTime @default(now())
+  message   String   @default("")
+  bidder    User     @relation(fields: [bidderId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@index([bidderId])
+  @@index([productId])
+}
+
+model Connection {
+  id    String @id @default(cuid())
+  email String @unique
+}
+
+enum Branch {
+  Architecture_Planning_and_Design
+  Biochemical_Engineering
+  Biomedical_Engineering
+  Ceramic_Engineering
+  Chemical_Engineering
+  Civil_Engineering
+  Electrical_Engineering
+  Computer_Science_and_Engineering
+  Electronics_Engineering
+  Engineering_Physics
+  Materials_Science_and_Technology
+  Mathematics_and_Computing
+  Mechanical_Engineering
+  Metallurgical_Engineering
+  Mining_Engineering
+  Pharmaceutical_Engineering
+}
+
+enum Hostel {
+  C_V_Raman
+  Morvi
+  Dhanrajgiri
+  Satish_Dhawan
+  Prafulla_C_Ray
+  Visvesvaraya
+  Rajputana
+  S_N_Bose
+  Limbdi
+  Vishwakarma
+  Vivekanand
+  Aryabhatta
+  Ramanujan
+  Gandhi_Smriti_Chhatravas
+  Nivedita_Girls
+  Saluja
+  S_C_Dey
+}
+
+enum Year {
+  Year_1st
+  Year_2nd
+  Year_3rd
+  Year_4th
+  Year_5th
+}
+
+enum Gender {
+  Male
+  Female
+}

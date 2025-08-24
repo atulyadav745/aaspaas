@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "AasPaas IIT BHU - SecondHand Marketplace",
+  "short_name": "AasPaas IIT BHU",
+  "description": "AasPaas is a second-hand product listing and buying platform that connects buyers and sellers within IIT BHU community.It's like OLX, but tailored for our needs and preferences. Whether you are looking for scooty, bike, cycles, electronics gadgets, ED-Kits, or anything else, you can find it on AasPaas at a bargain 💸",
+  "icons": [
+    {
+      "src": "/maskable_icon_x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable_icon_x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable_icon_x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable_icon_x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable_icon_x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/maskable_icon_x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/maskable_icon_x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#a71b4a",
+  "background_color": "#FFFFFF",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "screenshots": [
+    {
+      "src": "screenshort.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Wonder Widgets"
+    },
+    {
+      "src": "narrowBanner.png",
+      "sizes": "450x600",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Wonder Widgets"
+    }
+  ]
+}
