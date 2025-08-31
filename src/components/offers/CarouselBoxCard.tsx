@@ -16,13 +16,13 @@ const CarouselBoxCard: React.FC<Props> = ({ product }) => {
         className="flex flex-col w-full p-3 shadow-lg backdrop-filter backdrop-blur-[10px] bg-palette-card/80 rounded-md"
       >
         <div className="text-center flex-grow flex justify-center">
-          <Image
-            src={product.images[0].url}
-            alt="laptop image"
-            width={200}
-            height={185}
-            className="object-contain hover:scale-105 transition-transform !p-2"
-          />
+            <Image
+              src={product.images && product.images.length > 0 ? product.images[0].url : '/placeholder.jpg'}
+              alt="laptop image"
+              width={200}
+              height={185}
+              className="object-contain hover:scale-105 transition-transform !p-2"
+            />
         </div>
         <p className="truncate">{product.title}</p>
         <ProductPrice price={product.price} />
