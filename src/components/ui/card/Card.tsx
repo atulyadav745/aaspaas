@@ -24,14 +24,15 @@ const Card: React.ForwardRefRenderFunction<HTMLDivElement, Props> = (
         className="flex items-center flex-grow flex-col relative w-full gap-3"
       >
         <div className="w-full relative bg-slate-400/30 px-2 py-2 rounded-t-xl flex flex-col justify-between items-center">
-          <Image
+          {/* <Image
             src={product.images[0].url}
             width={0}
             height={0}
             alt={product.title}
             sizes="100vw"
             className="w-full h-auto drop-shadow-xl object-contain hover:scale-95 transition-transform duration-300 ease-in-out !py-2"
-          />
+          /> */}
+          <>product image will be shown here</>
         </div>
         <div className="flex flex-col flex-grow gap-2 justify-evenly w-full px-2 mr-0">
           {/* <div className="self-center">
